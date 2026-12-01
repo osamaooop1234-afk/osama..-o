@@ -1,0 +1,339 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MandoFirstApp());
+}
+
+class MandoFirstApp extends StatelessWidget {
+  const MandoFirstApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'ماندو فيرست',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+        fontFamily: 'Cairo', 
+      ),
+      home: const MainScreen(),
+    );
+  }
+}
+
+// --- قاعدة البيانات المحلية (تم استخراجها من صور الفواتير) ---
+class InventoryData {
+  static final Map<String, Map<String, dynamic>> parts = {
+    // فاتورة 1
+    "58510-1G000": {"desc": "WHEEL BEARING, FR", "price": 78.00, "currency": "AED"},
+    "58510-1C050": {"desc": "WHEEL HUB & BEARING ASSY-RR", "price": 75.00, "currency": "AED"},
+    "58510-25000": {"desc": "WHEEL HUB ASSY, FR", "price": 55.00, "currency": "AED"},
+    "58510-0X010": {"desc": "WHEEL BEARING", "price": 80.00, "currency": "AED"},
+    "58510-2H300": {"desc": "WHEEL HUB", "price": 80.00, "currency": "AED"},
+    "58510-2D300": {"desc": "WHEEL HUB", "price": 75.00, "currency": "AED"},
+    "58510-2W300": {"desc": "WHEEL HUB", "price": 140.00, "currency": "AED"},
+    "58510-2T200": {"desc": "WHEEL HUB", "price": 115.00, "currency": "AED"},
+    
+    // فاتورة 2 (القطع رقم 116-119)
+    "EGS00638K": {"desc": "CRETA 15-20, TAIL GATE GAS LIFT", "price": 27.00, "currency": "AED"},
+    "EGS00716K": {"desc": "TUCSON (TL, TLE) 2.0 15-20, TAIL GATE GAS LIFT", "price": 30.00, "currency": "AED"},
+    "553112S000": {"desc": "TUCSON IX/IX35,(2WD) S/ABS, REAR LH/RH", "price": 42.00, "currency": "AED"},
+    "SP4327": {"desc": "PALISADE (LX2)", "price": 53.00, "currency": "AED"},
+
+    // فاتورة 3 (القطع 78-96)
+    "51720H8000": {"desc": "ACCENT/RIO 18- WHEEL BEARING, FR", "price": 32.00, "currency": "AED"},
+    "527303K000": {"desc": "SONATA 05-10, WHEEL HUB & BEARING ASSY-RR", "price": 98.00, "currency": "AED"},
+    "527501Y100": {"desc": "527501Y100, HUB ASSEMBLY NEW PICANTO 2011", "price": 110.00, "currency": "AED"},
+    "517502H000": {"desc": "ELANTRA HD, WHEEL HUB ASSY, FR", "price": 44.00, "currency": "AED"},
+    "MC1006": {"desc": "(A25-F25-O50)' SONATA, INNER C.V. JOINT", "price": 44.00, "currency": "AED"},
+    "MC1018": {"desc": "(A27-F22-O30) AVANTE MD, INNER C.V. JOINT", "price": 50.00, "currency": "AED"},
+    "5172038110": {"desc": "SANTA FE, EF-SONATA(02,01-)TUCSON,XG, WHEEL BEARING", "price": 31.00, "currency": "AED"},
+    "MC1024 (ABS)": {"desc": "(A24-F20-O52.5) CV JOINT WITH ABS, MORNING/I10 09", "price": 59.00, "currency": "AED"},
+    "5172029400": {"desc": "ACCENT/VERNA/RIO 00-05/PICANTO 04/ATOZ 02, WHEEL HUB", "price": 22.00, "currency": "AED"},
+    "52730F2000": {"desc": "ELANTRA 16-20, WHEEL HUB & BEARING ASSY-RR", "price": 105.00, "currency": "AED"},
+    "527502B100": {"desc": "SANTA FE 2WD/SORENTO 09/VERACRUZ 06-13, WHEEL HUB", "price": 120.00, "currency": "AED"},
+    "527102E100": {"desc": "TUCSON/SPORTAGE 04-10 2WD, WHEEL HUB ASSY-RR", "price": 74.00, "currency": "AED"},
+    "MC1012": {"desc": "(A27-F23-O62) TUCSON,SONATA, W/ABS", "price": 50.00, "currency": "AED"},
+    "52750G6000": {"desc": "PICANTO 16-, WHEEL BEARING HUB UNIT, RR", "price": 105.00, "currency": "AED"},
+    "MC1025": {"desc": "(A25-F22-O28) INNER CV JOINT CV JOINT ACCENT 2015", "price": 43.00, "currency": "AED"},
+    "517501J000": {"desc": "ACCENT 11-/I20 10-15, WHEEL HUB ASSY, FR", "price": 36.00, "currency": "AED"},
+    "51730L1000": {"desc": "SONATA 21-20, WHEEL HUB ASSY, FR", "price": 115.00, "currency": "AED"},
+    "517201W000": {"desc": "ACCENT/RIO 11-17, WHEEL BEARING, FR", "price": 25.00, "currency": "AED"},
+    "52730F0000": {"desc": "ELANTRA 18-21, WHEEL HUB & BEARING ASSY-RR", "price": 110.00, "currency": "AED"},
+
+    // فاتورة 4 (القطع السفلية)
+    "22311104800": {"desc": "PICANTO 1.0 (2017)", "price": 20.00, "currency": "AED"},
+    "254572B000": {"desc": "WATER PIPE", "price": 18.00, "currency": "AED"},
+    "254602D440": {"desc": "WATER PIPE", "price": 18.00, "currency": "AED"},
+    "254602B000": {"desc": "WATER PIPE", "price": 20.00, "currency": "AED"},
+    "254572B400": {"desc": "WATER PIPE", "price": 20.00, "currency": "AED"},
+    "263202P000": {"desc": "OIL FILTER", "price": 6.50, "currency": "AED"},
+    "MNF5140005": {"desc": "26300-2C100, SONATA 2.0/2.4 OIL FILTER", "price": 5.25, "currency": "AED"},
+    "MNF04E562": {"desc": "OIL FILTER IX35, TUCSON, 1.6 2.0 GAMMA/ELANTRA", "price": 5.25, "currency": "AED"},
+    "26300C900": {"desc": "BOSCH OIL FILTER", "price": 8.50, "currency": "AED"},
+    "54640H6200": {"desc": "ACCENT 18- FR/LH SHOCK ABS", "price": 58.00, "currency": "AED"},
+    "54650H6200": {"desc": "ACCENT 18- FR/RH SHOCK ABS", "price": 58.00, "currency": "AED"},
+    "546612H000": {"desc": "ELANTRA/AVENTE HD, FR/LH", "price": 57.00, "currency": "AED"},
+    "546512H000": {"desc": "ELANTRA/AVENTE HD, FR/RH", "price": 57.00, "currency": "AED"},
+    "546601C500": {"desc": "GETZ, PICANTO, I10 ABS", "price": 55.00, "currency": "AED"},
+    "546501C500": {"desc": "GETZ, PICANTO, I10 ABS", "price": 55.00, "currency": "AED"},
+    "54651Y0000": {"desc": "SHOCK ABSORBER GAS", "price": 77.00, "currency": "AED"},
+    "54650Y0000": {"desc": "SHOCK ABSORBER GAS", "price": 77.00, "currency": "AED"},
+    "54661W000": {"desc": "SONATA 2.0/2.4 SPRING COIL", "price": 30.00, "currency": "AED"},
+    "52701L1000": {"desc": "SONATA 21-20, WHEEL HUB ASSY, RR", "price": 115.00, "currency": "AED"},
+
+    // فاتورة 5 (القطع 97-115)
+    "517501Y000": {"desc": "HUB ASSY", "price": 40.00, "currency": "AED"},
+    "577002B000": {"desc": "TUCSON 10-15, STEERING GEAR", "price": 305.00, "currency": "AED"},
+    "56500F2000": {"desc": "ELANTRA 16-20, STEERING GEAR", "price": 394.00, "currency": "AED"},
+    "56500F2100": {"desc": "ELANTRA 16-20, STEERING GEAR", "price": 297.00, "currency": "AED"},
+    "56500G3000": {"desc": "ELANTRA 18-21, STEERING GEAR", "price": 231.00, "currency": "AED"},
+    "56500D4000": {"desc": "SONATA, STEERING GEAR", "price": 231.00, "currency": "AED"},
+    "5851025000": {"desc": "ACCENT 10-16, BRAKE MASTER CYLINDER", "price": 85.00, "currency": "AED"},
+    "58510Y2000": {"desc": "ELANTRA, I20, PICANTO", "price": 84.00, "currency": "AED"},
+    "5851012000": {"desc": "ELANTRA, I20, PICANTO", "price": 84.00, "currency": "AED"},
+    "263004A700": {"desc": "26300-4A700, GRAND I10/OIL FILTER", "price": 116.00, "currency": "AED"},
+    "28113C7000": {"desc": "AIR FILTER", "price": 18.50, "currency": "AED"},
+    "APC12501": {"desc": "HY/KIA AIR/RED FILTER, ACCENT (2011-)", "price": 12.50, "currency": "AED"},
+    "APC12705": {"desc": "ACCENT (2011-) AIR FILTER", "price": 18.50, "currency": "AED"},
+    "WC261001": {"desc": "SPT/CRD/RIO BRAKE DISC", "price": 43.00, "currency": "AED"},
+    "SA6612M000": {"desc": "HY BRAKE PAD", "price": 421.00, "currency": "AED"},
+    "EG100017K": {"desc": "51770-2S000, CRETA (TL) TAIL GATE GAS LIFT", "price": 22.00, "currency": "AED"},
+    "EG100018K": {"desc": "51770-2S000, TUCSON (TL) TAIL GATE GAS LIFT", "price": 28.00, "currency": "AED"},
+    "817702S000": {"desc": "HY TUCSON, IX35 TAIL GATE GAS LIFT", "price": 18.00, "currency": "AED"},
+    "81770D4000": {"desc": "HY TUCSON, IX35, KOUP GAS SPRING", "price": 17.00, "currency": "AED"},
+
+    // فاتورة 6 (القطع 1-20)
+    "SP1062": {"desc": "ELANTRA, AVANTE RR BRAKE PAD", "price": 23.00, "currency": "AED"},
+    "SP1202": {"desc": "NEW AVANTE (SPT155) BRAKE PAD", "price": 30.00, "currency": "AED"},
+    "SP1117": {"desc": "SONATA EF, GRANDEUR XG RR BRAKE PAD", "price": 25.00, "currency": "AED"},
+    "MPH35": {"desc": "583021GE00 BRAKE PAD ACCENT III (MC) (05-10)", "price": 24.00, "currency": "AED"},
+    "SP1399": {"desc": "ACCENT, CERATO 2011- BRAKE PAD", "price": 34.00, "currency": "AED"},
+    "SP1844": {"desc": "NEW TUCSON '15-", "price": 42.00, "currency": "AED"},
+    "SP1172": {"desc": "MORNING (PICANTO) BRAKE PAD", "price": 30.00, "currency": "AED"},
+    "SP1047": {"desc": "HY EXCEL, ACCENT, CLICK FRT BRAKE PAD", "price": 22.00, "currency": "AED"},
+    "SP1158": {"desc": "KALOS, AVEO, NUBIRA SOHC BRAKE PAD", "price": 27.00, "currency": "AED"},
+    "SP1196": {"desc": "NEW CARENS, SONATA, TUCSON 4WD BRAKE PAD", "price": 35.00, "currency": "AED"},
+    "SP1048": {"desc": "HY SONATA, ELANTRA FRT BRAKE PAD", "price": 25.00, "currency": "AED"},
+    "SP1147": {"desc": "ELANTRA, AVANTE XD 1.5 BRAKE PAD", "price": 30.00, "currency": "AED"},
+    "SP4535": {"desc": "SONATA 20-23, RR BRAKE PAD", "price": 38.00, "currency": "AED"},
+    "SP4278": {"desc": "CHEVROLET SPARK 16- (D1864)", "price": 34.00, "currency": "AED"},
+    "SP1186": {"desc": "ACCENT, RIO, PRIDE 06-10 BRAKE PAD", "price": 30.00, "currency": "AED"},
+    "SA182": {"desc": "583050XA00 I-10, BRAKE SHOE, RR", "price": 40.00, "currency": "AED"},
+    "SA133": {"desc": "583053XA00 CLICK 8', GETZ 8'", "price": 36.00, "currency": "AED"},
+    "SA153": {"desc": "ACCENT 05MY, RIO 05MY", "price": 42.00, "currency": "AED"},
+    "SA128": {"desc": "VERNA FACE-LIFT", "price": 45.00, "currency": "AED"},
+    "SA156": {"desc": "MORNING, PICANTO 11- R", "price": 50.00, "currency": "AED"},
+  };
+}
+
+// --- الشاشة الرئيسية ---
+class MainScreen extends StatelessWidget {
+  const MainScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF0D47A1), Color(0xFF1976D2), Colors.white],
+          ),
+        ),
+        child: SafeArea(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.settings_suggest, size: 100, color: Colors.white),
+              const SizedBox(height: 20),
+              const Text(
+                "ماندو فيرست",
+                style: TextStyle(fontSize: 40, fontWeight: FontWeight.bold, color: Colors.white),
+              ),
+              const Text(
+                "لقطع غيار السيارات الكورية",
+                style: TextStyle(fontSize: 20, color: Colors.white70),
+              ),
+              const SizedBox(height: 10),
+              const Text(
+                "إدارة: أيمن شرف الدين الأمين",
+                style: TextStyle(fontSize: 16, color: Colors.black54),
+              ),
+              const SizedBox(height: 50),
+              _buildMenuButton(
+                context,
+                title: "بحث عن قطعة غيار",
+                icon: Icons.search,
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const SearchScreen())),
+              ),
+              const SizedBox(height: 20),
+              _buildMenuButton(
+                context,
+                title: "الآلة الحاسبة (مع الضريبة)",
+                icon: Icons.calculate,
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const CalculatorScreen())),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMenuButton(BuildContext context, {required String title, required IconData icon, required VoidCallback onTap}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 40),
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.white,
+          foregroundColor: Colors.blue[900],
+          minimumSize: const Size(double.infinity, 60),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+          elevation: 5,
+        ),
+        onPressed: onTap,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, size: 30),
+            const SizedBox(width: 15),
+            Text(title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// --- شاشة البحث ---
+class SearchScreen extends StatefulWidget {
+  const SearchScreen({super.key});
+
+  @override
+  State<SearchScreen> createState() => _SearchScreenState();
+}
+
+class _SearchScreenState extends State<SearchScreen> {
+  String _searchResult = "";
+  final TextEditingController _controller = TextEditingController();
+
+  void _performSearch(String code) {
+    setState(() {
+      String upperCode = code.trim().toUpperCase();
+      if (upperCode.isEmpty) {
+        _searchResult = "الرجاء إدخال رقم القطعة.";
+        return;
+      }
+      
+      // البحث عن القطعة
+      var foundKey = InventoryData.parts.keys.firstWhere(
+        (k) => k.toUpperCase() == upperCode,
+        orElse: () => "",
+      );
+
+      if (foundKey.isNotEmpty) {
+        final part = InventoryData.parts[foundKey]!;
+        _searchResult = "الوصف: ${part['desc']}\nالسعر: ${part['price']} ${part['currency']}";
+      } else {
+        _searchResult = "عذراً، رقم القطعة ($code) غير موجود في النظام.";
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("بحث برقم القطعة")),
+      body: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: Column(
+          children: [
+            TextField(
+              controller: _controller,
+              decoration: const InputDecoration(
+                labelText: "أدخل رقم القطعة (مثال: 58510-1G000 أو SP1062)",
+                border: OutlineInputBorder(),
+                prefixIcon: Icon(Icons.search),
+              ),
+              onSubmitted: _performSearch,
+            ),
+            const SizedBox(height: 30),
+            Card(
+              color: Colors.blue[50],
+              child: Padding(
+                padding: const EdgeInsets.all(20.0),
+                child: Text(
+                  _searchResult.isEmpty ? "نتيجة البحث ستظهر هنا" : _searchResult,
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, height: 2),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// --- شاشة الآلة الحاسبة ---
+class CalculatorScreen extends StatefulWidget {
+  const CalculatorScreen({super.key});
+
+  @override
+  State<CalculatorScreen> createState() => _CalculatorScreenState();
+}
+
+class _CalculatorScreenState extends State<CalculatorScreen> {
+  final TextEditingController _priceController = TextEditingController();
+  double _vatAmount = 0;
+  double _total = 0;
+
+  void _calculate() {
+    double price = double.tryParse(_priceController.text) ?? 0;
+    setState(() {
+      _vatAmount = price * 0.05;
+      _total = price + _vatAmount;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("الآلة الحاسبة (ضريبة 5%)")),
+      body: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: Column(
+          children: [
+            TextField(
+              controller: _priceController,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(
+                labelText: "أدخل السعر الأساسي (درهم/دولار)",
+                border: OutlineInputBorder(),
+                prefixIcon: Icon(Icons.money),
+              ),
+              onChanged: (value) => _calculate(),
+            ),
+            const SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Text("الضريبة (5%): $_vatAmount", style: const TextStyle(fontSize: 18, color: Colors.red)),
+                Text("الإجمالي: $_total", style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.green)),
+              ],
+            ),
+            const SizedBox(height: 30),
+            ElevatedButton(
+              onPressed: _calculate,
+              style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 50)),
+              child: const Text("احسب الإجمالي"),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
